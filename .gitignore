@@ -1,0 +1,21 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Large data files (managed by DVC, not Git)
+data/raw/
+data/noisy/
+data/predictions/
+
+# But manifests, metrics, and figures should be tracked
+!data/manifests/
+!data/metrics/
+!data/figures/
+
+# Temporary files
+*.tmp
+.env

@@ -1,0 +1,26 @@
+languages:
+  - en
+
+snr_levels:
+  - 20
+  - 15
+  - 10
+  - 5
+  - 0
+  - -5
+  - -10
+
+model:
+  name: facebook/wav2vec2-lv-60-espeak-cv-ft
+  target_sr: 16000
+
+noise:
+  seed: 42
+
+data:
+  raw_dir: data/raw
+  manifest_dir: data/manifests
+  noisy_dir: data/noisy
+  prediction_dir: data/predictions
+  metrics_dir: data/metrics
+  figures_dir: data/figures

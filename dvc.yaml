@@ -1,0 +1,238 @@
+stages:
+
+  build_manifest_en:
+    cmd: python src/build_manifest.py --lang en --raw-dir data/raw --manifest-dir data/manifests
+    deps:
+      - src/build_manifest.py
+      - data/raw/en/wav
+      - data/raw/en/transcripts.tsv
+    outs:
+      - data/manifests/en/clean.jsonl
+
+  text_to_phoneme_en:
+    cmd: python src/text_to_phoneme.py --manifest data/manifests/en/clean.jsonl --lang en
+    deps:
+      - src/text_to_phoneme.py
+      - data/manifests/en/clean.jsonl
+
+  add_noise_en_snr_20:
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db 20 --seed ${noise.seed}
+    deps:
+      - src/add_noise.py
+      - data/manifests/en/clean.jsonl
+    params:
+      - noise.seed
+    outs:
+      - data/noisy/en/snr_20
+      - data/manifests/en/noisy/snr_20.jsonl
+
+  add_noise_en_snr_15:
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db 15 --seed ${noise.seed}
+    deps:
+      - src/add_noise.py
+      - data/manifests/en/clean.jsonl
+    params:
+      - noise.seed
+    outs:
+      - data/noisy/en/snr_15
+      - data/manifests/en/noisy/snr_15.jsonl
+
+  add_noise_en_snr_10:
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db 10 --seed ${noise.seed}
+    deps:
+      - src/add_noise.py
+      - data/manifests/en/clean.jsonl
+    params:
+      - noise.seed
+    outs:
+      - data/noisy/en/snr_10
+      - data/manifests/en/noisy/snr_10.jsonl
+
+  add_noise_en_snr_5:
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db 5 --seed ${noise.seed}
+    deps:
+      - src/add_noise.py
+      - data/manifests/en/clean.jsonl
+    params:
+      - noise.seed
+    outs:
+      - data/noisy/en/snr_5
+      - data/manifests/en/noisy/snr_5.jsonl
+
+  add_noise_en_snr_0:
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db 0 --seed ${noise.seed}
+    deps:
+      - src/add_noise.py
+      - data/manifests/en/clean.jsonl
+    params:
+      - noise.seed
+    outs:
+      - data/noisy/en/snr_0
+      - data/manifests/en/noisy/snr_0.jsonl
+
+  add_noise_en_snr_neg5:
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db -5 --seed ${noise.seed}
+    deps:
+      - src/add_noise.py
+      - data/manifests/en/clean.jsonl
+    params:
+      - noise.seed
+    outs:
+      - data/noisy/en/snr_neg5
+      - data/manifests/en/noisy/snr_neg5.jsonl
+
+  add_noise_en_snr_neg10:
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db -10 --seed ${noise.seed}
+    deps:
+      - src/add_noise.py
+      - data/manifests/en/clean.jsonl
+    params:
+      - noise.seed
+    outs:
+      - data/noisy/en/snr_neg10
+      - data/manifests/en/noisy/snr_neg10.jsonl
+
+  inference_en_clean:
+    cmd: python src/run_inference.py --manifest data/manifests/en/clean.jsonl --output data/predictions/en/clean.jsonl
+    deps:
+      - src/run_inference.py
+      - data/manifests/en/clean.jsonl
+    outs:
+      - data/predictions/en/clean.jsonl
+
+  inference_en_snr_20:
+    cmd: python src/run_inference.py --manifest data/manifests/en/noisy/snr_20.jsonl --output data/predictions/en/snr_20.jsonl
+    deps:
+      - src/run_inference.py
+      - data/manifests/en/noisy/snr_20.jsonl
+    outs:
+      - data/predictions/en/snr_20.jsonl
+
+  inference_en_snr_15:
+    cmd: python src/run_inference.py --manifest data/manifests/en/noisy/snr_15.jsonl --output data/predictions/en/snr_15.jsonl
+    deps:
+      - src/run_inference.py
+      - data/manifests/en/noisy/snr_15.jsonl
+    outs:
+      - data/predictions/en/snr_15.jsonl
+
+  inference_en_snr_10:
+    cmd: python src/run_inference.py --manifest data/manifests/en/noisy/snr_10.jsonl --output data/predictions/en/snr_10.jsonl
+    deps:
+      - src/run_inference.py
+      - data/manifests/en/noisy/snr_10.jsonl
+    outs:
+      - data/predictions/en/snr_10.jsonl
+
+  inference_en_snr_5:
+    cmd: python src/run_inference.py --manifest data/manifests/en/noisy/snr_5.jsonl --output data/predictions/en/snr_5.jsonl
+    deps:
+      - src/run_inference.py
+      - data/manifests/en/noisy/snr_5.jsonl
+    outs:
+      - data/predictions/en/snr_5.jsonl
+
+  inference_en_snr_0:
+    cmd: python src/run_inference.py --manifest data/manifests/en/noisy/snr_0.jsonl --output data/predictions/en/snr_0.jsonl
+    deps:
+      - src/run_inference.py
+      - data/manifests/en/noisy/snr_0.jsonl
+    outs:
+      - data/predictions/en/snr_0.jsonl
+
+  inference_en_snr_neg5:
+    cmd: python src/run_inference.py --manifest data/manifests/en/noisy/snr_neg5.jsonl --output data/predictions/en/snr_neg5.jsonl
+    deps:
+      - src/run_inference.py
+      - data/manifests/en/noisy/snr_neg5.jsonl
+    outs:
+      - data/predictions/en/snr_neg5.jsonl
+
+  inference_en_snr_neg10:
+    cmd: python src/run_inference.py --manifest data/manifests/en/noisy/snr_neg10.jsonl --output data/predictions/en/snr_neg10.jsonl
+    deps:
+      - src/run_inference.py
+      - data/manifests/en/noisy/snr_neg10.jsonl
+    outs:
+      - data/predictions/en/snr_neg10.jsonl
+
+  evaluate_en_clean:
+    cmd: python src/evaluate.py --prediction data/predictions/en/clean.jsonl --output data/metrics/en/clean.json
+    deps:
+      - src/evaluate.py
+      - data/predictions/en/clean.jsonl
+    metrics:
+      - data/metrics/en/clean.json:
+          cache: false
+
+  evaluate_en_snr_20:
+    cmd: python src/evaluate.py --prediction data/predictions/en/snr_20.jsonl --output data/metrics/en/snr_20.json
+    deps:
+      - src/evaluate.py
+      - data/predictions/en/snr_20.jsonl
+    metrics:
+      - data/metrics/en/snr_20.json:
+          cache: false
+
+  evaluate_en_snr_15:
+    cmd: python src/evaluate.py --prediction data/predictions/en/snr_15.jsonl --output data/metrics/en/snr_15.json
+    deps:
+      - src/evaluate.py
+      - data/predictions/en/snr_15.jsonl
+    metrics:
+      - data/metrics/en/snr_15.json:
+          cache: false
+
+  evaluate_en_snr_10:
+    cmd: python src/evaluate.py --prediction data/predictions/en/snr_10.jsonl --output data/metrics/en/snr_10.json
+    deps:
+      - src/evaluate.py
+      - data/predictions/en/snr_10.jsonl
+    metrics:
+      - data/metrics/en/snr_10.json:
+          cache: false
+
+  evaluate_en_snr_5:
+    cmd: python src/evaluate.py --prediction data/predictions/en/snr_5.jsonl --output data/metrics/en/snr_5.json
+    deps:
+      - src/evaluate.py
+      - data/predictions/en/snr_5.jsonl
+    metrics:
+      - data/metrics/en/snr_5.json:
+          cache: false
+
+  evaluate_en_snr_0:
+    cmd: python src/evaluate.py --prediction data/predictions/en/snr_0.jsonl --output data/metrics/en/snr_0.json
+    deps:
+      - src/evaluate.py
+      - data/predictions/en/snr_0.jsonl
+    metrics:
+      - data/metrics/en/snr_0.json:
+          cache: false
+
+  evaluate_en_snr_neg5:
+    cmd: python src/evaluate.py --prediction data/predictions/en/snr_neg5.jsonl --output data/metrics/en/snr_neg5.json
+    deps:
+      - src/evaluate.py
+      - data/predictions/en/snr_neg5.jsonl
+    metrics:
+      - data/metrics/en/snr_neg5.json:
+          cache: false
+
+  evaluate_en_snr_neg10:
+    cmd: python src/evaluate.py --prediction data/predictions/en/snr_neg10.jsonl --output data/metrics/en/snr_neg10.json
+    deps:
+      - src/evaluate.py
+      - data/predictions/en/snr_neg10.jsonl
+    metrics:
+      - data/metrics/en/snr_neg10.json:
+          cache: false
+
+  plot_results:
+    cmd: python src/plot_results.py --metrics-dir data/metrics --languages en --output data/figures/per_vs_snr.png
+    deps:
+      - src/plot_results.py
+      - data/metrics/en
+    plots:
+      - data/figures/per_vs_snr.png:
+          cache: false

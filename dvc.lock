@@ -61,7 +61,7 @@ stages:
       size: 23438
     - path: data/noisy/en/snr_20
       hash: md5
-      md5: a76dd94438ebdd7b0f52e633019a6fd1.dir
+      md5: ce0a75a1da1dd73949a979171a243d35.dir
       size: 10506682
       nfiles: 50
   add_noise_en_snr_15:
@@ -86,7 +86,7 @@ stages:
       size: 23438
     - path: data/noisy/en/snr_15
       hash: md5
-      md5: 76cc18c45f4598860007ee7b24e3d233.dir
+      md5: 0e98c816d8ec2a7014365d8b8401fd66.dir
       size: 10506682
       nfiles: 50
   add_noise_en_snr_5:
@@ -111,7 +111,7 @@ stages:
       size: 23338
     - path: data/noisy/en/snr_5
       hash: md5
-      md5: 8b32731181e27a4d774b8dc62cd0e0fb.dir
+      md5: c6723a722faa647bd5bef47ccbed5f32.dir
       size: 10506682
       nfiles: 50
   add_noise_en_snr_0:
@@ -136,7 +136,7 @@ stages:
       size: 23338
     - path: data/noisy/en/snr_0
       hash: md5
-      md5: 1a1ddb4acbbce802a01c05cdf5466bd5.dir
+      md5: a7cd7596743b1568017390fc68c12f18.dir
       size: 10506682
       nfiles: 50
   add_noise_en_snr_neg5:
@@ -161,7 +161,7 @@ stages:
       size: 23538
     - path: data/noisy/en/snr_neg5
       hash: md5
-      md5: 708de7008a1bf6c492575592607e3e35.dir
+      md5: d863a7c9af13c80f8a21fb0d1237a4a5.dir
       size: 10506682
       nfiles: 50
   add_noise_en_snr_10:
@@ -186,7 +186,7 @@ stages:
       size: 23438
     - path: data/noisy/en/snr_10
       hash: md5
-      md5: d074bf065bb5515db87779afbabb30a5.dir
+      md5: 2806b960b06148f04dafd858e8eff43b.dir
       size: 10506682
       nfiles: 50
   add_noise_en_snr_neg10:
@@ -211,7 +211,7 @@ stages:
       size: 23638
     - path: data/noisy/en/snr_neg10
       hash: md5
-      md5: fd3117346359fe428513d3dac5c15c4c.dir
+      md5: c3526583474e66fe625df133b0679b68.dir
       size: 10506682
       nfiles: 50
   inference_en_clean:
@@ -495,13 +495,18 @@ stages:
       md5: 74737b0db6581e62cb31e3ea5fbceb2d
       size: 183
   plot_results:
-    cmd: python src/plot_results.py --metrics-dir data/metrics --languages en 
+    cmd: python src/plot_results.py --metrics-dir data/metrics --languages en fr
       --output data/figures/per_vs_snr.png
     deps:
     - path: data/metrics/en
       hash: md5
       md5: fb5b0cb5120046c7eff13950af42a009.dir
       size: 1489
+      nfiles: 8
+    - path: data/metrics/fr
+      hash: md5
+      md5: c5620f97211bd1e138374a53745eab32.dir
+      size: 1500
       nfiles: 8
     - path: src/plot_results.py
       hash: md5
@@ -510,5 +515,499 @@ stages:
     outs:
     - path: data/figures/per_vs_snr.png
       hash: md5
-      md5: 3e737d1a1e789ddca63082025654cd1b
-      size: 55271
+      md5: afde53f60404aaf07dfae5721b8a47c9
+      size: 85742
+  build_manifest_fr:
+    cmd: python src/build_manifest.py --lang fr --raw-dir data/raw 
+      --manifest-dir data/manifests
+    deps:
+    - path: data/raw/fr/transcripts.tsv
+      hash: md5
+      md5: bba361d5fd0db4c518ba7d860ac7f1f8
+      size: 11523
+    - path: data/raw/fr/wav
+      hash: md5
+      md5: e864662ec6376d9fa7d5b2d4379d3ff0.dir
+      size: 23479626
+      nfiles: 50
+    - path: src/build_manifest.py
+      hash: md5
+      md5: a50b49be24f0b97b8caaf470e304539e
+      size: 3209
+    outs:
+    - path: data/manifests/fr/clean.jsonl
+      hash: md5
+      md5: b11c6faf11131fbfee50cf3d8a08b681
+      size: 21870
+  text_to_phoneme_fr:
+    cmd: python src/text_to_phoneme.py --input data/manifests/fr/clean.jsonl 
+      --output data/manifests/fr/clean_phon.jsonl --lang fr
+    deps:
+    - path: data/manifests/fr/clean.jsonl
+      hash: md5
+      md5: b11c6faf11131fbfee50cf3d8a08b681
+      size: 21870
+    - path: src/text_to_phoneme.py
+      hash: md5
+      md5: eaf13136954f9542344fc731a95238af
+      size: 2579
+    outs:
+    - path: data/manifests/fr/clean_phon.jsonl
+      hash: md5
+      md5: 8986afe46821d6edbd8fcc34e699733a
+      size: 40227
+  add_noise_fr_snr_neg5:
+    cmd: python src/add_noise.py --manifest data/manifests/fr/clean_phon.jsonl 
+      --lang fr --snr-db -5 --seed 42
+    deps:
+    - path: data/manifests/fr/clean_phon.jsonl
+      hash: md5
+      md5: 8986afe46821d6edbd8fcc34e699733a
+      size: 40227
+    - path: src/add_noise.py
+      hash: md5
+      md5: 7b3de3e80a3b89f322b710abbfafefb6
+      size: 3868
+    params:
+      params.yaml:
+        noise.seed: 42
+    outs:
+    - path: data/manifests/fr/noisy/snr_neg5.jsonl
+      hash: md5
+      md5: d3c9f2399e06cb0b8aea50166e0b74fa
+      size: 40577
+    - path: data/noisy/fr/snr_neg5
+      hash: md5
+      md5: 9e2cb8a39c015e553073408290724318.dir
+      size: 23479626
+      nfiles: 50
+  add_noise_fr_snr_0:
+    cmd: python src/add_noise.py --manifest data/manifests/fr/clean_phon.jsonl 
+      --lang fr --snr-db 0 --seed 42
+    deps:
+    - path: data/manifests/fr/clean_phon.jsonl
+      hash: md5
+      md5: 8986afe46821d6edbd8fcc34e699733a
+      size: 40227
+    - path: src/add_noise.py
+      hash: md5
+      md5: 7b3de3e80a3b89f322b710abbfafefb6
+      size: 3868
+    params:
+      params.yaml:
+        noise.seed: 42
+    outs:
+    - path: data/manifests/fr/noisy/snr_0.jsonl
+      hash: md5
+      md5: 1d3feb5ab1f692b8ec89759fb262cb14
+      size: 40377
+    - path: data/noisy/fr/snr_0
+      hash: md5
+      md5: 8e9f60898433684281584cab3777bb33.dir
+      size: 23479626
+      nfiles: 50
+  add_noise_fr_snr_20:
+    cmd: python src/add_noise.py --manifest data/manifests/fr/clean_phon.jsonl 
+      --lang fr --snr-db 20 --seed 42
+    deps:
+    - path: data/manifests/fr/clean_phon.jsonl
+      hash: md5
+      md5: 8986afe46821d6edbd8fcc34e699733a
+      size: 40227
+    - path: src/add_noise.py
+      hash: md5
+      md5: 7b3de3e80a3b89f322b710abbfafefb6
+      size: 3868
+    params:
+      params.yaml:
+        noise.seed: 42
+    outs:
+    - path: data/manifests/fr/noisy/snr_20.jsonl
+      hash: md5
+      md5: cd83be9a92fc5cd2784da781eb749e8a
+      size: 40477
+    - path: data/noisy/fr/snr_20
+      hash: md5
+      md5: 17c2c230c70f65c8a3a2c44994cd0959.dir
+      size: 23479626
+      nfiles: 50
+  add_noise_fr_snr_neg10:
+    cmd: python src/add_noise.py --manifest data/manifests/fr/clean_phon.jsonl 
+      --lang fr --snr-db -10 --seed 42
+    deps:
+    - path: data/manifests/fr/clean_phon.jsonl
+      hash: md5
+      md5: 8986afe46821d6edbd8fcc34e699733a
+      size: 40227
+    - path: src/add_noise.py
+      hash: md5
+      md5: 7b3de3e80a3b89f322b710abbfafefb6
+      size: 3868
+    params:
+      params.yaml:
+        noise.seed: 42
+    outs:
+    - path: data/manifests/fr/noisy/snr_neg10.jsonl
+      hash: md5
+      md5: ce61e44d91e5beb64a17f9b5e37dcc61
+      size: 40677
+    - path: data/noisy/fr/snr_neg10
+      hash: md5
+      md5: 603e3d5d236e826218d2b130eb884d31.dir
+      size: 23479626
+      nfiles: 50
+  add_noise_fr_snr_10:
+    cmd: python src/add_noise.py --manifest data/manifests/fr/clean_phon.jsonl 
+      --lang fr --snr-db 10 --seed 42
+    deps:
+    - path: data/manifests/fr/clean_phon.jsonl
+      hash: md5
+      md5: 8986afe46821d6edbd8fcc34e699733a
+      size: 40227
+    - path: src/add_noise.py
+      hash: md5
+      md5: 7b3de3e80a3b89f322b710abbfafefb6
+      size: 3868
+    params:
+      params.yaml:
+        noise.seed: 42
+    outs:
+    - path: data/manifests/fr/noisy/snr_10.jsonl
+      hash: md5
+      md5: 03d48987634d6ec0df69324c1b8ceba6
+      size: 40477
+    - path: data/noisy/fr/snr_10
+      hash: md5
+      md5: fb8fa4c6f81620473bbd55948bf0d14a.dir
+      size: 23479626
+      nfiles: 50
+  add_noise_fr_snr_15:
+    cmd: python src/add_noise.py --manifest data/manifests/fr/clean_phon.jsonl 
+      --lang fr --snr-db 15 --seed 42
+    deps:
+    - path: data/manifests/fr/clean_phon.jsonl
+      hash: md5
+      md5: 8986afe46821d6edbd8fcc34e699733a
+      size: 40227
+    - path: src/add_noise.py
+      hash: md5
+      md5: 7b3de3e80a3b89f322b710abbfafefb6
+      size: 3868
+    params:
+      params.yaml:
+        noise.seed: 42
+    outs:
+    - path: data/manifests/fr/noisy/snr_15.jsonl
+      hash: md5
+      md5: 5fbe35f7f9e0f9ed545da253e11bf153
+      size: 40477
+    - path: data/noisy/fr/snr_15
+      hash: md5
+      md5: d7e27fd03e75ab06c78627160e0ec42b.dir
+      size: 23479626
+      nfiles: 50
+  add_noise_fr_snr_5:
+    cmd: python src/add_noise.py --manifest data/manifests/fr/clean_phon.jsonl 
+      --lang fr --snr-db 5 --seed 42
+    deps:
+    - path: data/manifests/fr/clean_phon.jsonl
+      hash: md5
+      md5: 8986afe46821d6edbd8fcc34e699733a
+      size: 40227
+    - path: src/add_noise.py
+      hash: md5
+      md5: 7b3de3e80a3b89f322b710abbfafefb6
+      size: 3868
+    params:
+      params.yaml:
+        noise.seed: 42
+    outs:
+    - path: data/manifests/fr/noisy/snr_5.jsonl
+      hash: md5
+      md5: bbdb86244070f443703ff953278d8ff7
+      size: 40377
+    - path: data/noisy/fr/snr_5
+      hash: md5
+      md5: 40c8157d1e0ccd807b5b8dcba78f1d69.dir
+      size: 23479626
+      nfiles: 50
+  inference_fr_snr_15:
+    cmd: python src/run_inference.py --manifest 
+      data/manifests/fr/noisy/snr_15.jsonl --output 
+      data/predictions/fr/snr_15.jsonl
+    deps:
+    - path: data/manifests/fr/noisy/snr_15.jsonl
+      hash: md5
+      md5: 5fbe35f7f9e0f9ed545da253e11bf153
+      size: 40477
+    - path: src/run_inference.py
+      hash: md5
+      md5: 138b3566fbc57e773d530553ec1c51be
+      size: 4217
+    outs:
+    - path: data/predictions/fr/snr_15.jsonl
+      hash: md5
+      md5: a2295a2bb4cfdddd95c10ddb3fbe1a71
+      size: 56399
+  inference_fr_snr_5:
+    cmd: python src/run_inference.py --manifest 
+      data/manifests/fr/noisy/snr_5.jsonl --output 
+      data/predictions/fr/snr_5.jsonl
+    deps:
+    - path: data/manifests/fr/noisy/snr_5.jsonl
+      hash: md5
+      md5: bbdb86244070f443703ff953278d8ff7
+      size: 40377
+    - path: src/run_inference.py
+      hash: md5
+      md5: 138b3566fbc57e773d530553ec1c51be
+      size: 4217
+    outs:
+    - path: data/predictions/fr/snr_5.jsonl
+      hash: md5
+      md5: 48ea790d3f3c297fdd1b12fdd14a0deb
+      size: 54083
+  inference_fr_snr_0:
+    cmd: python src/run_inference.py --manifest 
+      data/manifests/fr/noisy/snr_0.jsonl --output 
+      data/predictions/fr/snr_0.jsonl
+    deps:
+    - path: data/manifests/fr/noisy/snr_0.jsonl
+      hash: md5
+      md5: 1d3feb5ab1f692b8ec89759fb262cb14
+      size: 40377
+    - path: src/run_inference.py
+      hash: md5
+      md5: 138b3566fbc57e773d530553ec1c51be
+      size: 4217
+    outs:
+    - path: data/predictions/fr/snr_0.jsonl
+      hash: md5
+      md5: 03756d9aeeb9aa448520385ccd368850
+      size: 51345
+  inference_fr_snr_neg5:
+    cmd: python src/run_inference.py --manifest 
+      data/manifests/fr/noisy/snr_neg5.jsonl --output 
+      data/predictions/fr/snr_neg5.jsonl
+    deps:
+    - path: data/manifests/fr/noisy/snr_neg5.jsonl
+      hash: md5
+      md5: d3c9f2399e06cb0b8aea50166e0b74fa
+      size: 40577
+    - path: src/run_inference.py
+      hash: md5
+      md5: 138b3566fbc57e773d530553ec1c51be
+      size: 4217
+    outs:
+    - path: data/predictions/fr/snr_neg5.jsonl
+      hash: md5
+      md5: 877db41c236ef760ea6f0ce802491d0e
+      size: 43694
+  inference_fr_snr_neg10:
+    cmd: python src/run_inference.py --manifest 
+      data/manifests/fr/noisy/snr_neg10.jsonl --output 
+      data/predictions/fr/snr_neg10.jsonl
+    deps:
+    - path: data/manifests/fr/noisy/snr_neg10.jsonl
+      hash: md5
+      md5: ce61e44d91e5beb64a17f9b5e37dcc61
+      size: 40677
+    - path: src/run_inference.py
+      hash: md5
+      md5: 138b3566fbc57e773d530553ec1c51be
+      size: 4217
+    outs:
+    - path: data/predictions/fr/snr_neg10.jsonl
+      hash: md5
+      md5: bed67f19c4693f1ad2cdc8f2c4a192b7
+      size: 41598
+  inference_fr_clean:
+    cmd: python src/run_inference.py --manifest 
+      data/manifests/fr/clean_phon.jsonl --output 
+      data/predictions/fr/clean.jsonl
+    deps:
+    - path: data/manifests/fr/clean_phon.jsonl
+      hash: md5
+      md5: 8986afe46821d6edbd8fcc34e699733a
+      size: 40227
+    - path: src/run_inference.py
+      hash: md5
+      md5: 138b3566fbc57e773d530553ec1c51be
+      size: 4217
+    outs:
+    - path: data/predictions/fr/clean.jsonl
+      hash: md5
+      md5: a10dda0b7ba987a8c8a037168b140cc3
+      size: 56838
+  inference_fr_snr_10:
+    cmd: python src/run_inference.py --manifest 
+      data/manifests/fr/noisy/snr_10.jsonl --output 
+      data/predictions/fr/snr_10.jsonl
+    deps:
+    - path: data/manifests/fr/noisy/snr_10.jsonl
+      hash: md5
+      md5: 03d48987634d6ec0df69324c1b8ceba6
+      size: 40477
+    - path: src/run_inference.py
+      hash: md5
+      md5: 138b3566fbc57e773d530553ec1c51be
+      size: 4217
+    outs:
+    - path: data/predictions/fr/snr_10.jsonl
+      hash: md5
+      md5: 14ba1dd3843ca0ed4da2280ef36e8884
+      size: 55307
+  inference_fr_snr_20:
+    cmd: python src/run_inference.py --manifest 
+      data/manifests/fr/noisy/snr_20.jsonl --output 
+      data/predictions/fr/snr_20.jsonl
+    deps:
+    - path: data/manifests/fr/noisy/snr_20.jsonl
+      hash: md5
+      md5: cd83be9a92fc5cd2784da781eb749e8a
+      size: 40477
+    - path: src/run_inference.py
+      hash: md5
+      md5: 138b3566fbc57e773d530553ec1c51be
+      size: 4217
+    outs:
+    - path: data/predictions/fr/snr_20.jsonl
+      hash: md5
+      md5: 62fa001289cf7306c40de3233bae7620
+      size: 56846
+  evaluate_fr_clean:
+    cmd: python src/evaluate.py --prediction data/predictions/fr/clean.jsonl 
+      --output data/metrics/fr/clean.json
+    deps:
+    - path: data/predictions/fr/clean.jsonl
+      hash: md5
+      md5: a10dda0b7ba987a8c8a037168b140cc3
+      size: 56838
+    - path: src/evaluate.py
+      hash: md5
+      md5: 1b5f47b3fffd3bfebaa79449e86e5521
+      size: 3263
+    outs:
+    - path: data/metrics/fr/clean.json
+      hash: md5
+      md5: 1722b2a1849713fa220c19e78d18bd54
+      size: 188
+  evaluate_fr_snr_10:
+    cmd: python src/evaluate.py --prediction data/predictions/fr/snr_10.jsonl 
+      --output data/metrics/fr/snr_10.json
+    deps:
+    - path: data/predictions/fr/snr_10.jsonl
+      hash: md5
+      md5: 14ba1dd3843ca0ed4da2280ef36e8884
+      size: 55307
+    - path: src/evaluate.py
+      hash: md5
+      md5: 1b5f47b3fffd3bfebaa79449e86e5521
+      size: 3263
+    outs:
+    - path: data/metrics/fr/snr_10.json
+      hash: md5
+      md5: 336429850ecf6989eb873ee1cc742b50
+      size: 187
+  evaluate_fr_snr_20:
+    cmd: python src/evaluate.py --prediction data/predictions/fr/snr_20.jsonl 
+      --output data/metrics/fr/snr_20.json
+    deps:
+    - path: data/predictions/fr/snr_20.jsonl
+      hash: md5
+      md5: 62fa001289cf7306c40de3233bae7620
+      size: 56846
+    - path: src/evaluate.py
+      hash: md5
+      md5: 1b5f47b3fffd3bfebaa79449e86e5521
+      size: 3263
+    outs:
+    - path: data/metrics/fr/snr_20.json
+      hash: md5
+      md5: 385c6d20126450663f52eea480555729
+      size: 188
+  evaluate_fr_snr_0:
+    cmd: python src/evaluate.py --prediction data/predictions/fr/snr_0.jsonl 
+      --output data/metrics/fr/snr_0.json
+    deps:
+    - path: data/predictions/fr/snr_0.jsonl
+      hash: md5
+      md5: 03756d9aeeb9aa448520385ccd368850
+      size: 51345
+    - path: src/evaluate.py
+      hash: md5
+      md5: 1b5f47b3fffd3bfebaa79449e86e5521
+      size: 3263
+    outs:
+    - path: data/metrics/fr/snr_0.json
+      hash: md5
+      md5: 553fcf547a627465e0fbfe99e252b7cd
+      size: 186
+  evaluate_fr_snr_5:
+    cmd: python src/evaluate.py --prediction data/predictions/fr/snr_5.jsonl 
+      --output data/metrics/fr/snr_5.json
+    deps:
+    - path: data/predictions/fr/snr_5.jsonl
+      hash: md5
+      md5: 48ea790d3f3c297fdd1b12fdd14a0deb
+      size: 54083
+    - path: src/evaluate.py
+      hash: md5
+      md5: 1b5f47b3fffd3bfebaa79449e86e5521
+      size: 3263
+    outs:
+    - path: data/metrics/fr/snr_5.json
+      hash: md5
+      md5: 674332ed3f0e26b3649e713bdbf5b55d
+      size: 187
+  evaluate_fr_snr_neg5:
+    cmd: python src/evaluate.py --prediction data/predictions/fr/snr_neg5.jsonl 
+      --output data/metrics/fr/snr_neg5.json
+    deps:
+    - path: data/predictions/fr/snr_neg5.jsonl
+      hash: md5
+      md5: 877db41c236ef760ea6f0ce802491d0e
+      size: 43694
+    - path: src/evaluate.py
+      hash: md5
+      md5: 1b5f47b3fffd3bfebaa79449e86e5521
+      size: 3263
+    outs:
+    - path: data/metrics/fr/snr_neg5.json
+      hash: md5
+      md5: 0f705662de87a47b3509b5999ee5bc3b
+      size: 188
+  evaluate_fr_snr_15:
+    cmd: python src/evaluate.py --prediction data/predictions/fr/snr_15.jsonl 
+      --output data/metrics/fr/snr_15.json
+    deps:
+    - path: data/predictions/fr/snr_15.jsonl
+      hash: md5
+      md5: a2295a2bb4cfdddd95c10ddb3fbe1a71
+      size: 56399
+    - path: src/evaluate.py
+      hash: md5
+      md5: 1b5f47b3fffd3bfebaa79449e86e5521
+      size: 3263
+    outs:
+    - path: data/metrics/fr/snr_15.json
+      hash: md5
+      md5: 16cf5f961c34f1d626c6fe14598fba62
+      size: 187
+  evaluate_fr_snr_neg10:
+    cmd: python src/evaluate.py --prediction data/predictions/fr/snr_neg10.jsonl
+      --output data/metrics/fr/snr_neg10.json
+    deps:
+    - path: data/predictions/fr/snr_neg10.jsonl
+      hash: md5
+      md5: bed67f19c4693f1ad2cdc8f2c4a192b7
+      size: 41598
+    - path: src/evaluate.py
+      hash: md5
+      md5: 1b5f47b3fffd3bfebaa79449e86e5521
+      size: 3263
+    outs:
+    - path: data/metrics/fr/snr_neg10.json
+      hash: md5
+      md5: 611df27e596a7b7aef9f1167ac760c2c
+      size: 189

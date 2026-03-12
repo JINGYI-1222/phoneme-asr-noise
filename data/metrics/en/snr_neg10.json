@@ -1,0 +1,10 @@
+{
+  "lang": "en",
+  "snr_db": -10.0,
+  "num_utterances": 50,
+  "total_phonemes": 3788,
+  "total_edits": 3788,
+  "per_micro": 1.0,
+  "per_macro": 1.0,
+  "per_percent": 100.0
+}

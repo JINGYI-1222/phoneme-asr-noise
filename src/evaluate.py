@@ -62,8 +62,9 @@ def evaluate_manifest(
         if not ref_phon:
             continue
 
-        ref_tokens = ref_phon.strip().split()
-        hyp_tokens = pred_phon.strip().split()
+        ref_tokens = list(ref_phon.strip().replace(" ", "").replace("ˈ", "").replace("ˌ", ""))
+        hyp_tokens = list(pred_phon.strip().replace(" ", ""))
+
 
         edits, ref_len = edit_distance(ref_tokens, hyp_tokens)
         total_edits += edits

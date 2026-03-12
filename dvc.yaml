@@ -10,16 +10,18 @@ stages:
       - data/manifests/en/clean.jsonl
 
   text_to_phoneme_en:
-    cmd: python src/text_to_phoneme.py --manifest data/manifests/en/clean.jsonl --lang en
+    cmd: python src/text_to_phoneme.py --input data/manifests/en/clean.jsonl --output data/manifests/en/clean_phon.jsonl --lang en
     deps:
       - src/text_to_phoneme.py
       - data/manifests/en/clean.jsonl
+    outs:
+      - data/manifests/en/clean_phon.jsonl
 
   add_noise_en_snr_20:
-    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db 20 --seed ${noise.seed}
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean_phon.jsonl --lang en --snr-db 20 --seed ${noise.seed}
     deps:
       - src/add_noise.py
-      - data/manifests/en/clean.jsonl
+      - data/manifests/en/clean_phon.jsonl
     params:
       - noise.seed
     outs:
@@ -27,10 +29,10 @@ stages:
       - data/manifests/en/noisy/snr_20.jsonl
 
   add_noise_en_snr_15:
-    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db 15 --seed ${noise.seed}
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean_phon.jsonl --lang en --snr-db 15 --seed ${noise.seed}
     deps:
       - src/add_noise.py
-      - data/manifests/en/clean.jsonl
+      - data/manifests/en/clean_phon.jsonl
     params:
       - noise.seed
     outs:
@@ -38,10 +40,10 @@ stages:
       - data/manifests/en/noisy/snr_15.jsonl
 
   add_noise_en_snr_10:
-    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db 10 --seed ${noise.seed}
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean_phon.jsonl --lang en --snr-db 10 --seed ${noise.seed}
     deps:
       - src/add_noise.py
-      - data/manifests/en/clean.jsonl
+      - data/manifests/en/clean_phon.jsonl
     params:
       - noise.seed
     outs:
@@ -49,10 +51,10 @@ stages:
       - data/manifests/en/noisy/snr_10.jsonl
 
   add_noise_en_snr_5:
-    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db 5 --seed ${noise.seed}
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean_phon.jsonl --lang en --snr-db 5 --seed ${noise.seed}
     deps:
       - src/add_noise.py
-      - data/manifests/en/clean.jsonl
+      - data/manifests/en/clean_phon.jsonl
     params:
       - noise.seed
     outs:
@@ -60,10 +62,10 @@ stages:
       - data/manifests/en/noisy/snr_5.jsonl
 
   add_noise_en_snr_0:
-    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db 0 --seed ${noise.seed}
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean_phon.jsonl --lang en --snr-db 0 --seed ${noise.seed}
     deps:
       - src/add_noise.py
-      - data/manifests/en/clean.jsonl
+      - data/manifests/en/clean_phon.jsonl
     params:
       - noise.seed
     outs:
@@ -71,10 +73,10 @@ stages:
       - data/manifests/en/noisy/snr_0.jsonl
 
   add_noise_en_snr_neg5:
-    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db -5 --seed ${noise.seed}
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean_phon.jsonl --lang en --snr-db -5 --seed ${noise.seed}
     deps:
       - src/add_noise.py
-      - data/manifests/en/clean.jsonl
+      - data/manifests/en/clean_phon.jsonl
     params:
       - noise.seed
     outs:
@@ -82,10 +84,10 @@ stages:
       - data/manifests/en/noisy/snr_neg5.jsonl
 
   add_noise_en_snr_neg10:
-    cmd: python src/add_noise.py --manifest data/manifests/en/clean.jsonl --lang en --snr-db -10 --seed ${noise.seed}
+    cmd: python src/add_noise.py --manifest data/manifests/en/clean_phon.jsonl --lang en --snr-db -10 --seed ${noise.seed}
     deps:
       - src/add_noise.py
-      - data/manifests/en/clean.jsonl
+      - data/manifests/en/clean_phon.jsonl
     params:
       - noise.seed
     outs:
@@ -93,10 +95,10 @@ stages:
       - data/manifests/en/noisy/snr_neg10.jsonl
 
   inference_en_clean:
-    cmd: python src/run_inference.py --manifest data/manifests/en/clean.jsonl --output data/predictions/en/clean.jsonl
+    cmd: python src/run_inference.py --manifest data/manifests/en/clean_phon.jsonl --output data/predictions/en/clean.jsonl
     deps:
       - src/run_inference.py
-      - data/manifests/en/clean.jsonl
+      - data/manifests/en/clean_phon.jsonl
     outs:
       - data/predictions/en/clean.jsonl
 

@@ -1,5 +1,5 @@
 """
-Step 4: Perform phoneme recognition inference using a wav2vec2 model
+Step 4: Run phoneme ASR inference using wav2vec2 model
 Input: data/manifests/{lang}/clean.jsonl or noisy/snr_x.jsonl
 Output: data/predictions/{lang}/clean.jsonl or snr_x.jsonl
 """
@@ -18,6 +18,9 @@ from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
 MODEL_NAME = "facebook/wav2vec2-lv-60-espeak-cv-ft"
 TARGET_SR = 16000
 
+# Tell phonemizer where espeak-ng is installed
+from phonemizer.backend import EspeakBackend
+EspeakBackend.set_library(r"C:\Program Files\eSpeak NG\libespeak-ng.dll")
 
 def load_model(model_name: str):
     print(f"Loading model: {model_name}")
@@ -93,7 +96,7 @@ def run_inference_on_manifest(
         try:
             pred_phon = predict_phonemes(wav_path, processor, model, device, target_sr)
         except Exception as e:
-            print(f"  [Error] {record['utt_id']}: {e}")
+            print(f"  [ERROR] {record['utt_id']}: {e}")
             pred_phon = ""
 
         pred_record = dict(record)
@@ -103,7 +106,7 @@ def run_inference_on_manifest(
         if (i + 1) % 10 == 0:
             print(f"  Processed {i+1}/{len(records)}")
 
-    # Atomic write
+    # Atomic write: write to temp file first, then rename
     with tempfile.NamedTemporaryFile(
         mode="w",
         encoding="utf-8",
